@@ -435,6 +435,108 @@ h2 {
   background: #fff;
 }
 
+// ─── Instagram ─────────────────────────────────────────────────────────────
+
+.instagram {
+  background: var(--cream);
+}
+
+.insta-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+
+  h2 {
+    margin-bottom: 8px;
+  }
+}
+
+.insta-handle {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: var(--teal);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--coral);
+  }
+}
+
+.insta-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.insta-nav {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--teal);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--teal);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: var(--teal);
+    color: #fff;
+  }
+}
+
+// Native horizontal scroll with snap: swipe on touch, arrows on desktop
+.insta-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * 16px) / 4);
+  gap: 16px;
+  margin-top: 40px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.insta-item {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  scroll-snap-align: start;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+    -webkit-user-drag: none;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.insta-cta {
+  margin-top: 40px;
+  text-align: center;
+
+  .book-btn {
+    display: inline-block;
+    text-decoration: none;
+  }
+}
+
 // ─── Amenities ─────────────────────────────────────────────────────────────
 
 .amenities {
@@ -769,6 +871,10 @@ h2 {
   .island-text {
     padding: 40px 24px;
   }
+
+  .insta-track {
+    grid-auto-columns: calc((100% - 2 * 16px) / 3);
+  }
 }
 
 @media (max-width: 600px) {
@@ -798,6 +904,16 @@ h2 {
 
   .amen-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  // Peek the next photo so it's obvious the row swipes; arrows are redundant
+  .insta-track {
+    grid-auto-columns: 72%;
+    gap: 12px;
+  }
+
+  .insta-controls {
+    display: none;
   }
 
   .loc-stats {

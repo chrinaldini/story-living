@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { HomeInstagramComponent } from '../home/sections/home-instagram';
 import { PageShellBase } from '../page-shell-base';
 import { CorpAmenitiesComponent } from './sections/corp-amenities';
 import { CorpApartmentsComponent } from './sections/corp-apartments';
@@ -24,6 +25,7 @@ import { CorpNeighborhoodComponent } from './sections/corp-neighborhood';
     CorpNeighborhoodComponent,
     CorpLocationComponent,
     CorpContactComponent,
+    HomeInstagramComponent,
   ],
   template: `
     <sl-corp-hero [offset]="heroOffset()" />
@@ -35,6 +37,7 @@ import { CorpNeighborhoodComponent } from './sections/corp-neighborhood';
     <sl-corp-neighborhood />
     <sl-corp-location />
     <sl-corp-contact />
+    <sl-home-instagram />
   `,
 })
 export class CorporateComponent extends PageShellBase {}

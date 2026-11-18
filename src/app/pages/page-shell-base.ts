@@ -93,10 +93,18 @@ export abstract class PageShellBase {
       parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 96;
 
     let active = '';
+    let last = '';
     for (const id of HOME_SECTIONS) {
       const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= headerH + 8) active = id;
+      if (!el) continue;
+      last = id;
+      if (el.getBoundingClientRect().top <= headerH + 8) active = id;
     }
+    // The last section is too short to reach the header before the page ends,
+    // so treat "scrolled to the bottom" as being on it.
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom && last) active = last;
 
     if (active !== this.currentSection) {
       this.currentSection = active;

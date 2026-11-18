@@ -5,6 +5,7 @@ import { HomeApartmentsComponent } from './sections/home-apartments';
 import { HomeAudienceComponent } from './sections/home-audience';
 import { HomeContactComponent } from './sections/home-contact';
 import { HomeHeroComponent } from './sections/home-hero';
+import { HomeInstagramComponent } from './sections/home-instagram';
 import { HomeIntroComponent } from './sections/home-intro';
 import { HomeIslandComponent } from './sections/home-island';
 import { HomeLocationComponent } from './sections/home-location';
@@ -20,6 +21,7 @@ import { HomeNeighborhoodComponent } from './sections/home-neighborhood';
     HomeAudienceComponent,
     HomeIslandComponent,
     HomeApartmentsComponent,
+    HomeInstagramComponent,
     HomeAmenitiesComponent,
     HomeNeighborhoodComponent,
     HomeLocationComponent,
@@ -35,6 +37,7 @@ import { HomeNeighborhoodComponent } from './sections/home-neighborhood';
     <sl-home-neighborhood />
     <sl-home-location />
     <sl-home-contact />
+    <sl-home-instagram />
   `,
 })
 export class HomeComponent extends PageShellBase {}

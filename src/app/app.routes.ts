@@ -5,7 +5,14 @@ const corporate = () => import('./pages/corporate/corporate').then((m) => m.Corp
 
 // Home-page sections that are deep-linkable as real paths (no hash).
 // Each renders its page; the page scrolls to the matching section.
-export const HOME_SECTIONS = ['apartments', 'amenities', 'neighborhood', 'location', 'contact'];
+export const HOME_SECTIONS = [
+  'apartments',
+  'amenities',
+  'neighborhood',
+  'location',
+  'contact',
+  'instagram',
+];
 
 export const routes: Routes = [
   // Family / vacation variant (default) at the root.

@@ -91,6 +91,7 @@ export class AnalyticsService {
   // are reported explicitly. Each button's data-ga attribute names where on
   // the page it sits. The header's "Bookings and Enquiries" CTA is tracked as
   // its own event since it leads to the contact section, not straight to Mews.
+  // Links out to Instagram are tracked as instagram_click.
   private trackBookingClicks(): void {
     document.addEventListener('click', (event) => {
       const target = event.target instanceof Element ? event.target : null;
@@ -104,6 +105,16 @@ export class AnalyticsService {
       }
       if (target?.closest('.enquire-btn')) {
         this.trackEvent('enquire_click', { variant: this.variant() });
+        return;
+      }
+      // Outbound Instagram links (profile, individual posts, follow button).
+      const instaLink = target?.closest('a[data-ga^="instagram_"]');
+      if (instaLink) {
+        this.trackEvent('instagram_click', {
+          placement: instaLink.getAttribute('data-ga'),
+          link_url: instaLink.getAttribute('href'),
+          variant: this.variant(),
+        });
       }
     });
   }
