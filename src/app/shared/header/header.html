@@ -9,6 +9,7 @@
         <li><a [href]="link('amenities')" (click)="onNav($event, 'amenities')">Amenities</a></li>
         <li><a [href]="link('neighborhood')" (click)="onNav($event, 'neighborhood')">Neighborhood</a></li>
         <li><a [href]="link('location')" (click)="onNav($event, 'location')">Location</a></li>
+        <li><a [href]="'/guide'" (click)="onGuide($event)">Guide</a></li>
       </ul>
     </nav>
     <div class="nav-actions">
@@ -36,6 +37,7 @@
       <a [href]="link('amenities')" (click)="onNav($event, 'amenities')">Amenities</a>
       <a [href]="link('neighborhood')" (click)="onNav($event, 'neighborhood')">Neighborhood</a>
       <a [href]="link('location')" (click)="onNav($event, 'location')">Location</a>
+      <a [href]="'/guide'" (click)="onGuide($event)">Guide</a>
       <a class="mobile-variant" [href]="other().path" (click)="switchVariant($event)">
         <span class="material-icons" aria-hidden="true">{{ other().icon }}</span>
         <span>{{ other().label }}?</span>

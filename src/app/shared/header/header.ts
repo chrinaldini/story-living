@@ -50,6 +50,14 @@ export class HeaderComponent {
     this.router.navigateByUrl(this.other().path);
   }
 
+  // Guide is a standalone route (not a home-page section), so navigate directly.
+  onGuide(event: MouseEvent): void {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    this.menuOpen.set(false);
+    this.router.navigateByUrl('/guide');
+  }
+
   toggleMenu(): void {
     this.menuOpen.update((v) => !v);
   }

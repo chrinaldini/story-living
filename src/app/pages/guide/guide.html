@@ -1,0 +1,41 @@
+<section class="guide-hero">
+  <div class="inner guide-hero-inner">
+    <span class="guide-icon material-icons" aria-hidden="true">menu_book</span>
+    <div class="eyebrow">Guest Guide</div>
+    <h1>Everything you need for a great stay</h1>
+    <p class="guide-lead">
+      Your in-stay companion for every Story Living address — Wi-Fi, breakfast, your apartment and
+      the best of the neighbourhood, all in one place.
+    </p>
+    <span class="soon">Coming soon</span>
+  </div>
+</section>
+
+<section class="guide-index">
+  <div class="inner">
+    <div class="eyebrow">What's inside</div>
+    <h2>Jump to a section</h2>
+    <nav class="index-grid">
+      @for (s of sections; track s.id; let i = $index) {
+        <a [href]="'/guide/' + s.id" (click)="onJump($event, s.id)">
+          <span class="num">{{ num(i) }}</span>
+          <span class="label">
+            <span class="t">{{ s.title }}</span>
+            <span class="s">{{ s.sub }}</span>
+          </span>
+        </a>
+      }
+    </nav>
+  </div>
+</section>
+
+@for (s of sections; track s.id; let i = $index) {
+  <section class="guide-section" [id]="s.id">
+    <div class="inner guide-section-inner">
+      <div class="eyebrow">{{ num(i) }} · {{ s.sub }}</div>
+      <h2>{{ s.title }}</h2>
+      <p>{{ s.desc }}</p>
+      <span class="pending">Content coming soon</span>
+    </div>
+  </section>
+}
