@@ -1,0 +1,36 @@
+<div class="guide">
+  <section>
+    <div class="inner detail-inner">
+      <a class="back" routerLink="/guide">
+        <span class="material-icons" aria-hidden="true">arrow_back</span> Back to guide
+      </a>
+
+      <div class="detail-head">
+        <span class="material-icons topic" aria-hidden="true">{{ help.icon }}</span>
+        <h1>{{ help.title }}</h1>
+        <p class="tagline">{{ help.tagline }}</p>
+      </div>
+
+      <aside class="contact-card">
+        <div class="eyebrow">Guest Services</div>
+        <a class="phone" [href]="contact.phoneHref">{{ contact.phone }}</a>
+        <p class="avail">{{ contact.availability }}</p>
+        <p class="emails">
+          <a [href]="'mailto:' + contact.email">{{ contact.email }}</a><br />
+          Reservations: <a [href]="'mailto:' + contact.reservations">{{ contact.reservations }}</a>
+        </p>
+      </aside>
+
+      <div class="faq-list">
+        @for (q of help.questions; track q) {
+          <a class="q" [href]="contact.phoneHref">
+            <span class="material-icons" aria-hidden="true">help_outline</span>
+            <span>{{ q }}</span>
+          </a>
+        }
+      </div>
+
+      <p class="faq-foot">{{ help.footer }}</p>
+    </div>
+  </section>
+</div>

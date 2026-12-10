@@ -1,50 +1,46 @@
-import { Component, afterNextRender, inject } from '@angular/core';
-import { Location } from '@angular/common';
-import { GUIDE_SECTIONS } from '../../app.routes';
+import { Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import {
+  GUIDE_HOME,
+  GUIDE_CATEGORIES,
+  GUIDE_GRID_LABELS,
+  GUIDE_HELP,
+  GUIDE_CONTACT,
+} from './guide-content';
 
-// Guest Guide landing page. General across all Story Living addresses (no
-// property-specific copy yet). Sections are placeholder "coming soon" blocks
-// with stable ids, so each point is deep-linkable at /guide/<section> — the
-// anchor a per-section QR code can point to.
+// Guest Guide home page. Hero, quick links, search, and the category grid —
+// each category is a real route (/guide/<slug>), the target for QR codes.
+// General content recreated for Story Living; styled with the site tokens.
 @Component({
   selector: 'sl-guide',
+  imports: [RouterLink],
   templateUrl: './guide.html',
-  styleUrl: './guide.scss',
 })
 export class GuideComponent {
-  private readonly location = inject(Location);
-  readonly sections = GUIDE_SECTIONS;
+  readonly home = GUIDE_HOME;
+  readonly contact = GUIDE_CONTACT;
+  readonly query = signal('');
 
-  constructor() {
-    // Deep-link scroll on first load (what a QR code hitting /guide/<id> does).
-    afterNextRender(() => {
-      const parts = this.location.path().split(/[?#]/)[0].split('/').filter(Boolean);
-      const initial = parts[0] === 'guide' ? (parts[1] ?? '') : '';
-      if (initial && GUIDE_SECTIONS.some((s) => s.id === initial)) this.deepLinkScroll(initial);
-    });
-  }
+  readonly grid = GUIDE_HOME.order.map((slug) => ({
+    slug,
+    label: GUIDE_GRID_LABELS[slug],
+    icon: GUIDE_CATEGORIES.find((c) => c.slug === slug)?.icon ?? 'chevron_right',
+  }));
 
-  // Images and web fonts load after first render and shift layout, so re-run
-  // the scroll as the page settles (mirrors the home page's deep-link logic).
-  private deepLinkScroll(id: string): void {
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    const scroll = () => document.getElementById(id)?.scrollIntoView();
-    scroll();
-    requestAnimationFrame(scroll);
-    setTimeout(scroll, 250);
-    setTimeout(scroll, 800);
-    (document as { fonts?: { ready?: Promise<unknown> } }).fonts?.ready?.then(() => scroll());
-  }
+  readonly results = computed(() => {
+    const q = this.query().trim().toLowerCase();
+    if (q.length < 2) return [];
+    const topics = GUIDE_CATEGORIES.filter((c) =>
+      (c.title + ' ' + c.tagline).toLowerCase().includes(q),
+    ).map((c) => ({ type: 'Topic', text: c.title, slug: c.slug }));
+    const faq = GUIDE_HELP.questions
+      .filter((x) => x.toLowerCase().includes(q))
+      .slice(0, 6)
+      .map((x) => ({ type: 'Question', text: x, slug: 'help' }));
+    return [...topics, ...faq].slice(0, 10);
+  });
 
-  // In-page jump from the index; keeps the URL at /guide/<id> without a router nav.
-  onJump(event: MouseEvent, id: string): void {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-    event.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    this.location.replaceState('/guide/' + id);
-  }
-
-  num(i: number): string {
-    return String(i + 1).padStart(2, '0');
+  onSearch(event: Event): void {
+    this.query.set((event.target as HTMLInputElement).value);
   }
 }

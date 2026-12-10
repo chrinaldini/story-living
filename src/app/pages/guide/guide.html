@@ -1,41 +1,99 @@
-<section class="guide-hero">
-  <div class="inner guide-hero-inner">
-    <span class="guide-icon material-icons" aria-hidden="true">menu_book</span>
-    <div class="eyebrow">Guest Guide</div>
-    <h1>Everything you need for a great stay</h1>
-    <p class="guide-lead">
-      Your in-stay companion for every Story Living address — Wi-Fi, breakfast, your apartment and
-      the best of the neighbourhood, all in one place.
-    </p>
-    <span class="soon">Coming soon</span>
-  </div>
-</section>
+<div class="guide">
+  <section class="guide-hero">
+    <div class="inner guide-hero-inner">
+      <div class="eyebrow">{{ home.eyebrow }}</div>
+      <h1>{{ home.title }}</h1>
+      <p class="guide-lead">{{ home.lead }}</p>
 
-<section class="guide-index">
-  <div class="inner">
-    <div class="eyebrow">What's inside</div>
-    <h2>Jump to a section</h2>
-    <nav class="index-grid">
-      @for (s of sections; track s.id; let i = $index) {
-        <a [href]="'/guide/' + s.id" (click)="onJump($event, s.id)">
-          <span class="num">{{ num(i) }}</span>
-          <span class="label">
-            <span class="t">{{ s.title }}</span>
-            <span class="s">{{ s.sub }}</span>
-          </span>
-        </a>
-      }
-    </nav>
-  </div>
-</section>
-
-@for (s of sections; track s.id; let i = $index) {
-  <section class="guide-section" [id]="s.id">
-    <div class="inner guide-section-inner">
-      <div class="eyebrow">{{ num(i) }} · {{ s.sub }}</div>
-      <h2>{{ s.title }}</h2>
-      <p>{{ s.desc }}</p>
-      <span class="pending">Content coming soon</span>
+      <div class="stats">
+        @for (s of home.stats; track s.label) {
+          <div class="stat">
+            <div class="k">{{ s.label }}</div>
+            <div class="v">{{ s.value }}</div>
+          </div>
+        }
+      </div>
     </div>
   </section>
-}
+
+  <section class="guide-tools">
+    <div class="inner">
+      <div class="search">
+        <h2>How can we help you?</h2>
+        <div class="search-box">
+          <span class="material-icons" aria-hidden="true">search</span>
+          <input
+            type="text"
+            placeholder='Try "stove", "parking" or "wifi"'
+            [value]="query()"
+            (input)="onSearch($event)"
+            aria-label="Search the guide"
+          />
+        </div>
+        @if (results().length) {
+          <div class="results">
+            @for (r of results(); track r.text) {
+              <a [routerLink]="['/guide', r.slug]">
+                <span>{{ r.text }}</span>
+                <span class="tag">{{ r.type }}</span>
+              </a>
+            }
+          </div>
+        }
+      </div>
+
+      <nav class="quick">
+        @for (q of home.quickLinks; track q.label) {
+          <a [routerLink]="['/guide', q.slug]">
+            <span class="material-icons" aria-hidden="true">{{ q.icon }}</span>
+            <span class="lbl">{{ q.label }}</span>
+          </a>
+        }
+      </nav>
+
+      <a class="help-banner" [routerLink]="['/guide', 'help']">
+        <span class="material-icons" aria-hidden="true">error_outline</span>
+        <span>
+          <span class="ht">Something not working?</span>
+          <span class="hs">Quick answers for access, payments, electricity, the stovetop and more.</span>
+        </span>
+        <span class="go material-icons" aria-hidden="true">chevron_right</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="guide-welcome">
+    <div class="inner welcome">
+      @for (p of home.welcome; track $index) {
+        <p>{{ p }}</p>
+      }
+    </div>
+  </section>
+
+  <section class="guide-cats">
+    <div class="inner">
+      <div class="grid-head">
+        <div class="eyebrow">Everything for your stay</div>
+      </div>
+      <nav class="cat-grid">
+        @for (c of grid; track c.slug) {
+          <a [routerLink]="['/guide', c.slug]">
+            <span class="material-icons" aria-hidden="true">{{ c.icon }}</span>
+            <span class="label">{{ c.label }}</span>
+            <span class="chev material-icons" aria-hidden="true">chevron_right</span>
+          </a>
+        }
+      </nav>
+
+      <aside class="contact-card">
+        <div class="eyebrow">Guest Services</div>
+        <a class="phone" [href]="contact.phoneHref">{{ contact.phone }}</a>
+        <p class="avail">{{ contact.availability }}</p>
+        <p class="emails">
+          <a [href]="'mailto:' + contact.email">{{ contact.email }}</a><br />
+          Reservations: <a [href]="'mailto:' + contact.reservations">{{ contact.reservations }}</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,115 @@
+@if (cat(); as c) {
+  <div class="guide">
+    <section>
+      <div class="inner detail-inner">
+        <a class="back" routerLink="/guide">
+          <span class="material-icons" aria-hidden="true">arrow_back</span> Back to guide
+        </a>
+
+        <div class="detail-head">
+          <span class="material-icons topic" aria-hidden="true">{{ c.icon }}</span>
+          <h1>{{ c.title }}</h1>
+          <p class="tagline">{{ c.tagline }}</p>
+        </div>
+
+        <div class="blocks">
+          @for (b of c.blocks; track $index) {
+            @switch (b.k) {
+              @case ('para') {
+                <p>{{ b.text }}</p>
+              }
+              @case ('sub') {
+                <h2 class="sub">{{ b.text }}</h2>
+              }
+              @case ('bullets') {
+                <ul>
+                  @for (i of b.items; track $index) {
+                    <li>{{ i }}</li>
+                  }
+                </ul>
+              }
+              @case ('steps') {
+                <ol class="steps">
+                  @for (i of b.items; track $index) {
+                    <li>{{ i }}</li>
+                  }
+                </ol>
+              }
+              @case ('fine') {
+                <ul class="fine">
+                  @for (i of b.items; track $index) {
+                    <li>{{ i }}</li>
+                  }
+                </ul>
+              }
+              @case ('keyval') {
+                <div class="keyval">
+                  <div>
+                    <div class="kv-label">{{ b.label }}</div>
+                    <div class="kv-value">{{ b.value }}</div>
+                  </div>
+                  @if (b.copy) {
+                    <button type="button" (click)="copy(b.value!)">Copy</button>
+                  }
+                </div>
+              }
+              @case ('table') {
+                <table class="prices">
+                  @for (r of b.rows; track r.service) {
+                    <tr>
+                      <td>
+                        {{ r.service }}
+                        @if (r.note) {
+                          <span class="svc-note">{{ r.note }}</span>
+                        }
+                      </td>
+                      <td class="price">{{ r.price }}</td>
+                    </tr>
+                  }
+                </table>
+              }
+              @case ('links') {
+                <div class="link-list">
+                  @for (l of b.linkItems; track l.label) {
+                    @if (isExternal(l.href)) {
+                      <a [href]="l.href" target="_blank" rel="noopener noreferrer">
+                        <span>{{ l.label }}</span>
+                        <span class="material-icons" aria-hidden="true">open_in_new</span>
+                      </a>
+                    } @else {
+                      <a [href]="l.href">
+                        <span>{{ l.label }}</span>
+                        <span class="material-icons" aria-hidden="true">chevron_right</span>
+                      </a>
+                    }
+                  }
+                </div>
+              }
+            }
+          }
+        </div>
+
+        <aside class="contact-card">
+          <div class="eyebrow">Guest Services</div>
+          <a class="phone" [href]="contact.phoneHref">{{ contact.phone }}</a>
+          <p class="avail">{{ contact.availability }}</p>
+          <p class="emails">
+            <a [href]="'mailto:' + contact.email">{{ contact.email }}</a><br />
+            Reservations: <a [href]="'mailto:' + contact.reservations">{{ contact.reservations }}</a>
+          </p>
+        </aside>
+
+        @if (related().length) {
+          <div class="related">
+            <div class="eyebrow">Related</div>
+            <div class="related-list">
+              @for (r of related(); track r.slug) {
+                <a [routerLink]="['/guide', r.slug]">{{ r.label }}</a>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+}
