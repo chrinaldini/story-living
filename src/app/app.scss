@@ -1,0 +1,17 @@
+// Sticky footer: make the app shell a full-height column so the footer stays
+// at the bottom of the viewport even when a page's content is short.
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+sl-header,
+sl-footer {
+  flex-shrink: 0;
+}
